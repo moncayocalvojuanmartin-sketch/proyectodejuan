@@ -1,12 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura en las Profundidades</title>
+<meta name="description" content="Juego de mesa educativo sobre ecología marina: recorre el arrecife, responde Desafíos Marinos y recolecta conchas.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>Este es el proyecto de Juan Martin</p>
+
+<div class="burbujas" aria-hidden="true"></div>
+
+<!-- ══════════════════ MENÚ PRINCIPAL ══════════════════ -->
+<section class="pantalla activa" id="pantalla-menu">
+  <div class="menu-caja">
+    <p class="menu-supra">Expedición de ecología marina</p>
+    <h1 class="menu-titulo">Aventura<br><span>en las Profundidades</span></h1>
+    <p class="menu-lema">Cinco zonas. Cuarenta casillas. Un arrecife que proteger.</p>
+
+    <div class="menu-botones">
+      <button class="btn btn-primario" id="btn-nueva">Nueva expedición</button>
+      <button class="btn btn-continuar oculto" id="btn-continuar">Continuar partida</button>
+      <button class="btn" id="btn-historial">Historial</button>
+      <button class="btn" id="btn-ranking">Ranking</button>
+      <button class="btn btn-sutil" id="btn-ayuda">Cómo se juega</button>
+    </div>
+
+    <p class="aviso-storage oculto" id="aviso-storage">
+      Tu navegador tiene el almacenamiento bloqueado: se puede jugar, pero la
+      partida no se guardará.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════ CONFIGURACIÓN ══════════════════ -->
+<section class="pantalla" id="pantalla-config">
+  <div class="panel">
+    <header class="panel-cabecera">
+      <h2>Prepara la expedición</h2>
+      <button class="btn btn-sutil btn-volver" data-volver="pantalla-menu">← Volver</button>
+    </header>
+
+    <div class="campo">
+      <label for="num-jugadores">¿Cuántos exploradores?</label>
+      <div class="selector-numero" id="num-jugadores" role="radiogroup" aria-label="Número de jugadores">
+        <button type="button" data-num="2">2</button>
+        <button type="button" data-num="3">3</button>
+        <button type="button" class="activo" data-num="4">4</button>
+      </div>
+    </div>
+
+    <div id="lista-config" class="lista-config"></div>
+
+    <p class="error-config oculto" id="error-config"></p>
+
+    <button class="btn btn-primario btn-ancho" id="btn-empezar">¡Zarpar!</button>
+  </div>
+</section>
+
+<!-- ══════════════════ JUEGO ══════════════════ -->
+<section class="pantalla" id="pantalla-juego">
+  <div class="juego-grid">
+
+    <aside class="columna-lateral">
+      <header class="marca">
+        <h2>Aventura en las Profundidades</h2>
+        <button class="btn btn-sutil btn-mini" id="btn-salir">Salir al menú</button>
+      </header>
+
+      <div class="turno-caja" id="turno-caja">
+        <p class="turno-etiqueta">Turno de</p>
+        <div class="turno-jugador">
+          <img class="turno-ficha" id="turno-ficha" src="" alt="">
+          <span id="turno-nombre">—</span>
+        </div>
+        <p class="turno-zona" id="turno-zona"></p>
+      </div>
+
+      <div class="dado-caja">
+        <div class="dado" id="dado" aria-live="polite">–</div>
+        <button class="btn btn-primario btn-ancho" id="btn-tirar">Lanzar dado</button>
+
+        <div class="elegir-dado oculto" id="elegir-dado">
+          <p>La Brújula del Navegante: elige tu tirada</p>
+          <div class="elegir-dado-botones">
+            <button type="button" data-valor="1">1</button>
+            <button type="button" data-valor="2">2</button>
+            <button type="button" data-valor="3">3</button>
+            <button type="button" data-valor="4">4</button>
+            <button type="button" data-valor="5">5</button>
+            <button type="button" data-valor="6">6</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marcador" id="marcador"></div>
+
+      <div class="registro-caja">
+        <h3>Bitácora</h3>
+        <ul class="registro" id="registro"></ul>
+      </div>
+    </aside>
+
+    <main class="columna-tablero">
+      <div class="leyenda" id="leyenda"></div>
+      <div class="tablero-marco">
+        <div class="tablero" id="tablero"></div>
+      </div>
+    </main>
+
+  </div>
+</section>
+
+<!-- ══════════════════ FINAL ══════════════════ -->
+<section class="pantalla" id="pantalla-final">
+  <div class="panel panel-final">
+    <p class="menu-supra">Fin de la expedición</p>
+    <h2 class="final-titulo" id="final-titulo">—</h2>
+    <div class="podio" id="podio"></div>
+    <div class="final-botones">
+      <button class="btn btn-primario" id="btn-revancha">Jugar otra vez</button>
+      <button class="btn" data-volver="pantalla-menu">Volver al menú</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HISTORIAL ══════════════════ -->
+<section class="pantalla" id="pantalla-historial">
+  <div class="panel">
+    <header class="panel-cabecera">
+      <h2>Historial de partidas</h2>
+      <button class="btn btn-sutil btn-volver" data-volver="pantalla-menu">← Volver</button>
+    </header>
+    <div id="contenido-historial"></div>
+    <button class="btn btn-peligro btn-mini" id="btn-borrar-historial">Borrar historial</button>
+  </div>
+</section>
+
+<!-- ══════════════════ RANKING ══════════════════ -->
+<section class="pantalla" id="pantalla-ranking">
+  <div class="panel">
+    <header class="panel-cabecera">
+      <h2>Ranking de exploradores</h2>
+      <button class="btn btn-sutil btn-volver" data-volver="pantalla-menu">← Volver</button>
+    </header>
+    <div id="contenido-ranking"></div>
+    <button class="btn btn-peligro btn-mini" id="btn-borrar-ranking">Borrar ranking</button>
+  </div>
+</section>
+
+<!-- ══════════════════ AYUDA ══════════════════ -->
+<section class="pantalla" id="pantalla-ayuda">
+  <div class="panel panel-ayuda">
+    <header class="panel-cabecera">
+      <h2>Cómo se juega</h2>
+      <button class="btn btn-sutil btn-volver" data-volver="pantalla-menu">← Volver</button>
+    </header>
+
+    <h3>El objetivo</h3>
+    <p>
+      La expedición parte de la playa y recorre cinco zonas hasta el arrecife de
+      coral. <strong>Llegar primero no basta para ganar</strong>: la partida sigue
+      hasta que todos los exploradores alcanzan la meta, y vence quien haya
+      recolectado <strong>más conchas</strong>. Si hay empate, desempata haber
+      llegado antes.
+    </p>
+    <p class="nota">
+      Como en la meta ya no se ganan conchas, correr demasiado tiene su precio.
+    </p>
+
+    <h3>El turno</h3>
+    <p>
+      En tu turno lanzas el dado y avanzas ese número de casillas. Después se
+      resuelve la casilla en la que caes.
+    </p>
+
+    <h3>Las casillas</h3>
+    <ul class="lista-ayuda" id="lista-ayuda-casillas"></ul>
+
+    <h3>Las conchas</h3>
+    <p>
+      Se ganan acertando Desafíos Marinos: <strong>1 concha</strong> si la pregunta
+      es fácil, <strong>2</strong> si es media y <strong>3</strong> si es difícil.
+      La dificultad sube con la profundidad. Si fallas no ganas nada, pero la
+      explicación se muestra igual.
+    </p>
+
+    <h3>Detalle de reglas</h3>
+    <p class="nota">
+      El movimiento provocado por una carta no vuelve a activar la casilla de
+      destino, y solo se puede repetir tirada una vez por turno. Ambas reglas
+      evitan cadenas infinitas de efectos.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════ MODAL ══════════════════ -->
+<div class="modal-fondo" id="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal" id="modal">
+    <div class="modal-ilustracion oculto" id="modal-ilustracion">
+      <img src="" alt="" id="modal-imagen">
+    </div>
+    <div class="modal-cuerpo">
+      <p class="modal-supra" id="modal-supra"></p>
+      <h3 class="modal-titulo" id="modal-titulo"></h3>
+      <div class="modal-contenido" id="modal-contenido"></div>
+      <div class="modal-acciones" id="modal-acciones"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/tablero.js"></script>
+<script src="js/preguntas.js"></script>
+<script src="js/cartas.js"></script>
+<script src="js/almacenamiento.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/interfaz.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

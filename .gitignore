@@ -1,0 +1,17 @@
+# Configuración local de herramientas
+.claude/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node (por si en el futuro se añade alguna herramienta)
+node_modules/
